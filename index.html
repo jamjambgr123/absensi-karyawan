@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Karyawan SPPG GUNUNG PICUNG #005</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #3498db;
+            border-radius: 50%;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .tab-button {
+            padding: 15px;
+            flex: 1;
+            text-align: center;
+            background: #e9ecef;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-button.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .tab-button:hover {
+            background: #ced4da;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button.secondary {
+            background-color: #2ecc71;
+        }
+        
+        button.secondary:hover {
+            background-color: #27ae60;
+        }
+        
+        button.warning {
+            background-color: #f39c12;
+        }
+        
+        button.warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .attendance-list {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+        }
+        
+        .employee-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .employee-info {
+            flex: 1;
+        }
+        
+        .employee-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .employee-division {
+            color: #6c757d;
+        }
+        
+        .employee-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #e74c3c;
+        }
+        
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-title {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .search-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        .search-container input {
+            padding-left: 40px;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        
+        .login-form {
+            margin-top: 20px;
+        }
+        
+        .admin-only {
+            display: none;
+        }
+        
+        .admin-active .admin-only {
+            display: block;
+        }
+        
+        .admin-active .admin-tab {
+            display: flex;
+        }
+        
+        .admin-tab {
+            display: none;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #e74c3c;
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            border: none;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        
+        .salary-table {
+            margin-top: 20px;
+        }
+        
+        .salary-table th {
+            background-color: #2c3e50;
+        }
+        
+        .download-btn {
+            background-color: #e74c3c;
+            margin-top: 10px;
+        }
+        
+        .download-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                margin: 10px 0;
+            }
+            
+            .employee-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .employee-actions {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .logout-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div id="loginPage" class="login-container">
+        <h2><i class="fas fa-lock"></i> Login Administrator</h2>
+        <p>Silakan login untuk mengakses menu input karyawan</p>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            
+            <button onclick="login()">Login</button>
+            
+            <div id="loginError" class="error-message">
+                Username atau password salah!
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Initially Hidden) -->
+    <div id="appContainer" class="container" style="display:none">
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        
+        <div class="header">
+            <div class="logo">SPPG</div>
+            <h1>ABSENSI KARYAWAN SPPG GUNUNG PICUNG #005</h1>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('input-tab')">Input Karyawan</button>
+            <button class="tab-button" onclick="showTab('attendance-tab')">Absensi</button>
+            <button class="tab-button" onclick="showTab('report-tab')">Laporan</button>
+            <button class="tab-button" onclick="showTab('salary-tab')">Penggajian</button>
+        </div>
+        
+        <!-- Tab Input Karyawan -->
+        <div id="input-tab" class="tab-content active">
+            <div class="admin-only">
+                <h2>Input Data Karyawan Baru</h2>
+                
+                <div class="form-group">
+                    <label for="employeeName">Nama Karyawan:</label>
+                    <input type="text" id="employeeName" placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeDivision">Divisi:</label>
+                    <select id="employeeDivision">
+                        <option value="">Pilih Divisi</option>
+                        <option value="Masak">Divisi Masak</option>
+                        <option value="Persiapan">Divisi Persiapan</option>
+                        <option value="Pemorsian">Divisi Pemorsian</option>
+                        <option value="Cuci Ompreng">Divisi Cuci Ompreng</option>
+                        <option value="Pengikatan">Divisi Pengikatan</option>
+                        <option value="Sanitasi dan Limbah">Divisi Sanitasi dan Limbah</option>
+                        <option value="Ahli Gizi">Ahli Gizi</option>
+                        <option value="Akuntan">Akuntan</option>
+                        <option value="KA SPPG">KA SPPG</option>
+                        <option value="OB">OB</option>
+                        <option value="Asisten Lapangan">Asisten Lapangan</option>
+                        <option value="Security">Security</option>
+                        <option value="KA. Cuci Ompreng">KA. Cuci Ompreng</option>
+                        <option value="KA. Driver">KA. Driver</option>
+                        <option value="KA. Dapur">KA. Dapur</option>
+                        <option value="KA. Pemorsian">KA. Pemorsian</option>
+                        <option value="KA. Persiapan">KA. Persiapan</option>
+                        <option value="Cuci Alat Masak">Cuci Alat Masak</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeePhone">Nomor WhatsApp:</label>
+                    <input type="text" id="employeePhone" placeholder="Contoh: 628123456789">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dailySalary">Gaji Harian (Rp):</label>
+                    <input type="number" id="dailySalary" placeholder="Masukkan gaji harian">
+                </div>
+                
+                <button class="secondary" onclick="addEmployee()">Simpan Data Karyawan</button>
+                
+                <div id="employeeSuccess" class="success-message">
+                    Data karyawan berhasil disimpan!
+                </div>
+                
+                <div id="employeeError" class="error-message">
+                    Terjadi kesalahan. Pastikan semua field terisi.
+                </div>
+            </div>
+            
+            <div class="admin-tab">
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> Hanya administrator yang dapat mengakses menu input karyawan.
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 30px;">Daftar Karyawan</h2>
+            <div id="employeeList">
+                <!-- Daftar karyawan akan dimuat di sini -->
+            </div>
+        </div>
+        
+        <!-- Tab Absensi -->
+        <div id="attendance-tab" class="tab-content">
+            <h2>Absensi Karyawan</h2>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchEmployee" placeholder="Cari karyawan berdasarkan nama atau divisi..." onkeyup="filterEmployees()">
+            </div>
+            
+            <div class="form-group">
+                <label for="selectEmployee">Pilih Karyawan:</label>
+                <select id="selectEmployee">
+                    <option value="">Pilih Karyawan</option>
+                    <!-- Opsi karyawan akan diisi oleh JavaScript -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="attendanceType">Jenis Absensi:</label>
+                <select id="attendanceType">
+                    <option value="Masuk">Masuk</option>
+                    <option value="Pulang">Pulang</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                </select>
+            </div>
+            
+            <button onclick="recordAttendance()">Catat Absensi</button>
+            
+            <div id="attendanceSuccess" class="success-message">
+                Absensi berhasil dicatat dan notifikasi WhatsApp telah dikirim!
+            </div>
+            
+            <div id="attendanceError" class="error-message">
+                Terjadi kesalahan. Pastikan karyawan dipilih.
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEmployees">0</div>
+                    <div class="stat-title">Total Karyawan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="presentToday">0</div>
+                    <div class="stat-title">Hadir Hari Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="absentToday">0</div>
+                    <div class="stat-title">Tidak Hadir</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Laporan -->
+        <div id="report-tab" class="tab-content">
+            <h2>Laporan Absensi</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate">Dari Tanggal:</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label for="endDate">Sampai Tanggal:</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="reportDivision">Filter Berdasarkan Divisi:</label>
+                <select id="reportDivision">
+                    <option value="">Semua Divisi</option>
+                    <option value="Masak">Divisi Masak</option>
+                    <option value="Persiapan">Divisi Persiapan</option>
+                    <option value="Pemorsian">Divisi Pemorsian</option>
+                    <option value="Cuci Ompreng">Divisi Cuci Ompreng</option>
+                    <option value="Pengikatan">Divisi Pengikatan</option>
+                    <option value="Sanitasi dan Limbah">Divisi Sanitasi dan Limbah</option>
+                    <option value="Ahli Gizi">Ahli Gizi</option>
+                    <option value="Akuntan">Akuntan</option>
+                    <option value="KA SPPG">KA SPPG</option>
+                    <option value="OB">OB</option>
+                    <option value="Asisten Lapangan">Asisten Lapangan</option>
+                    <option value="Security">Security</option>
+                    <option value="KA. Cuci Ompreng">KA. Cuci Ompreng</option>
+                    <option value="KA. Driver">KA. Driver</option>
+                    <option value="KA. Dapur">KA. Dapur</option>
+                    <option value="KA. Pemorsian">KA. Pemorsian</option>
+                    <option value="KA. Persiapan">KA. Persiapan</option>
+                    <option value="Cuci Alat Masak">Cuci Alat Masak</option>
+                </select>
+            </div>
+            
+            <button onclick="loadReport()">Muat Laporan</button>
+            <button class="secondary" onclick="exportToWhatsApp()">Kirim Laporan ke WhatsApp</button>
+            <button class="warning" onclick="downloadPDF()">Download Laporan PDF</button>
+            
+            <div id="reportError" class="error-message">
+                Tidak ada data absensi untuk periode ini.
+            </div>
+            
+            <div class="attendance-list">
+                <table id="reportTable">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Nama</th>
+                            <th>Divisi</th>
+                            <th>Waktu Masuk</th>
+                            <th>Waktu Pulang</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBody">
+                        <!-- Data laporan akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Tab Penggajian -->
+        <div id="salary-tab" class="tab-content">
+            <h2>Sistem Penggajian</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="salaryStartDate">Dari Tanggal:</label>
+                    <input type="date" id="salaryStartDate">
+                </div>
+                <div class="form-group">
+                    <label for="salaryEndDate">Sampai Tanggal:</label>
+                    <input type="date" id="salaryEndDate">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="salaryDivision">Filter Berdasarkan Divisi:</label>
+                <select id="salaryDivision">
+                    <option value="">Semua Divisi</option>
+                    <option value="Masak">Divisi Masak</option>
+                    <option value="Persiapan">Divisi Persiapan</option>
+                    <option value="Pemorsian">Divisi Pemorsian</option>
+                    <option value="Cuci Ompreng">Divisi Cuci Ompreng</option>
+                    <option value="Pengikatan">Divisi Pengikatan</option>
+                    <option value="Sanitasi dan Limbah">Divisi Sanitasi dan Limbah</option>
+                    <option value="Ahli Gizi">Ahli Gizi</option>
+                    <option value="Akuntan">Akuntan</option>
+                    <option value="KA SPPG">KA SPPG</option>
+                    <option value="OB">OB</option>
+                    <option value="Asisten Lapangan">Asisten Lapangan</option>
+                    <option value="Security">Security</option>
+                    <option value="KA. Cuci Ompreng">KA. Cuci Ompreng</option>
+                    <option value="KA. Driver">KA. Driver</option>
+                    <option value="KA. Dapur">KA. Dapur</option>
+                    <option value="KA. Pemorsian">KA. Pemorsian</option>
+                    <option value="KA. Persiapan">KA. Persiapan</option>
+                    <option value="Cuci Alat Masak">Cuci Alat Masak</option>
+                </select>
+            </div>
+            
+            <button onclick="calculateSalary()">Hitung Penggajian</button>
+            <button class="warning" onclick="downloadSalaryPDF()">Download Laporan Gaji PDF</button>
+            
+            <h3>Rekap Penggajian per Divisi</h3>
+            <div class="salary-table">
+                <table id="salaryTable">
+                    <thead>
+                        <tr>
+                            <th>Divisi</th>
+                            <th>Jumlah Karyawan</th>
+                            <th>Total Hari Kerja</th>
+                            <th>Total Gaji</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salaryBody">
+                        <!-- Data gaji akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Detail Penggajian per Karyawan</h3>
+            <div class="attendance-list">
+                <table id="salaryDetailTable">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Divisi</th>
+                            <th>Hari Kerja</th>
+                            <th>Gaji Harian</th>
+                            <th>Total Gaji</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salaryDetailBody">
+                        <!-- Data detail gaji akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data karyawan dan absensi
+        let employees = [];
+        let attendance = {};
+        let isAdmin = false;
+        const adminCredentials = {
+            username: "admin",
+            password: "admin123"
+        };
+        
+        // Data gaji per divisi (dalam Rupiah)
+        const divisionRates = {
+            "Masak": 120000,
+            "Persiapan": 100000,
+            "Pemorsian": 110000,
+            "Cuci Ompreng": 90000,
+            "Pengikatan": 95000,
+            "Sanitasi dan Limbah": 85000,
+            "Ahli Gizi": 150000,
+            "Akuntan": 130000,
+            "KA SPPG": 160000,
+            "OB": 80000,
+            "Asisten Lapangan": 110000,
+            "Security": 100000,
+            "KA. Cuci Ompreng": 120000,
+            "KA. Driver": 130000,
+            "KA. Dapur": 140000,
+            "KA. Pemorsian": 130000,
+            "KA. Persiapan": 120000,
+            "Cuci Alat Masak": 95000
+        };
+        
+        // Fungsi untuk login administrator
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                isAdmin = true;
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('appContainer').style.display = 'block';
+                document.body.classList.add('admin-active');
+                
+                // Muat data
+                loadData();
+                loadEmployees();
+                updateStats();
+                
+                // Set tanggal default untuk laporan
+                const today = new Date();
+                const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+                
+                document.getElementById('startDate').value = firstDay.toISOString().substr(0, 10);
+                document.getElementById('endDate').value = today.toISOString().substr(0, 10);
+                
+                document.getElementById('salaryStartDate').value = firstDay.toISOString().substr(0, 10);
+                document.getElementById('salaryEndDate').value = today.toISOString().substr(0, 10);
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('loginError').style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        // Fungsi untuk logout
+        function logout() {
+            isAdmin = false;
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('appContainer').style.display = 'none';
+            document.body.classList.remove('admin-active');
+            
+            // Reset form login
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        // Fungsi untuk memuat data dari localStorage
+        function loadData() {
+            try {
+                const employeesData = localStorage.getItem('employees');
+                const attendanceData = localStorage.getItem('attendance');
+                
+                if (employeesData) {
+                    employees = JSON.parse(employeesData);
+                } else {
+                    employees = [];
+                }
+                
+                if (attendanceData) {
+                    attendance = JSON.parse(attendanceData);
+                } else {
+                    attendance = {};
+                }
+                
+                console.log('Data loaded successfully');
+            } catch (error) {
+                console.error('Error loading data:', error);
+                employees = [];
+                attendance = {};
+            }
+        }
+        
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveData() {
+            try {
+                localStorage.setItem('employees', JSON.stringify(employees));
+                localStorage.setItem('attendance', JSON.stringify(attendance));
+                console.log('Data saved successfully');
+            } catch (error) {
+                console.error('Error saving data:', error);
+                alert('Terjadi kesalahan saat menyimpan data. Pastikan browser mendukung localStorage.');
+            }
+        }
+        
+        // Fungsi untuk menampilkan tab
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // Jika tab absensi aktif, perbarui daftar karyawan
+            if (tabId === 'attendance-tab') {
+                updateEmployeeDropdown();
+                updateStats();
+            }
+            
+            // Jika tab input karyawan aktif, muat daftar karyawan
+            if (tabId === 'input-tab') {
+                loadEmployees();
+            }
+        }
+        
+        // Fungsi untuk menambahkan karyawan baru
+        function addEmployee() {
+            if (!isAdmin) {
+                alert('Hanya administrator yang dapat menambah karyawan.');
+                return;
+            }
+            
+            const name = document.getElementById('employeeName').value.trim();
+            const division = document.getElementById('employeeDivision').value;
+            const phone = document.getElementById('employeePhone').value.trim();
+            const dailySalary = document.getElementById('dailySalary').value;
+            
+            if (!name || !division || !phone || !dailySalary) {
+                document.getElementById('employeeError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('employeeError').style.display = 'none';
+                }, 3000);
+                return;
+            }
+            
+            const newEmployee = {
+                id: Date.now(), // ID unik berdasarkan timestamp
+                name: name,
+                division: division,
+                phone: phone,
+                dailySalary: parseInt(dailySalary)
+            };
+            
+            employees.push(newEmployee);
+            saveData();
+            
+            // Tampilkan pesan sukses
+            document.getElementById('employeeSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('employeeSuccess').style.display = 'none';
+            }, 3000);
+            
+            // Reset form
+            document.getElementById('employeeName').value = '';
+            document.getElementById('employeeDivision').value = '';
+            document.getElementById('employeePhone').value = '';
+            document.getElementById('dailySalary').value = '';
+            
+            // Perbarui daftar karyawan
+            loadEmployees();
+            updateEmployeeDropdown();
+        }
+        
+        // Fungsi untuk memuat daftar karyawan
+        function loadEmployees() {
+            const employeeList = document.getElementById('employeeList');
+            employeeList.innerHTML = '';
+            
+            if (employees.length === 0) {
+                employeeList.innerHTML = '<p>Belum ada data karyawan.</p>';
+                return;
+            }
+            
+            employees.forEach(employee => {
+                const card = document.createElement('div');
+                card.className = 'employee-card';
+                card.innerHTML = `
+                    <div class="employee-info">
+                        <div class="employee-name">${employee.name}</div>
+                        <div class="employee-division">${employee.division} - ${employee.phone} - Gaji: Rp ${employee.dailySalary?.toLocaleString('id-ID') || divisionRates[employee.division]?.toLocaleString('id-ID') || '0'}/hari</div>
+                    </div>
+                    <div class="employee-actions">
+                        <button class="action-btn whatsapp-btn" onclick="sendWelcomeMessage(${employee.id})">
+                            <i class="fab fa-whatsapp"></i> WA
+                        </button>
+                        ${isAdmin ? `
+                        <button class="action-btn delete-btn" onclick="deleteEmployee(${employee.id})">
+                            <i class="fas fa-trash"></i> Hapus
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+                employeeList.appendChild(card);
+            });
+        }
+        
+        // Fungsi untuk menghapus karyawan
+        function deleteEmployee(id) {
+            if (!isAdmin) {
+                alert('Hanya administrator yang dapat menghapus karyawan.');
+                return;
+            }
+            
+            if (confirm('Apakah Anda yakin ingin menghapus karyawan ini?')) {
+                employees = employees.filter(emp => emp.id !== id);
+                saveData();
+                loadEmployees();
+                updateEmployeeDropdown();
+            }
+        }
+        
+        // Fungsi untuk mengirim pesan welcome via WhatsApp
+        function sendWelcomeMessage(id) {
+            const employee = employees.find(emp => emp.id === id);
+            if (employee) {
+                const message = `Halo ${employee.name}! Selamat bergabung dengan tim kami di divisi ${employee.division}.`;
+                const whatsappUrl = `https://wa.me/${employee.phone}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+        
+        // Fungsi untuk memperbarui dropdown karyawan di tab absensi
+        function updateEmployeeDropdown() {
+            const select = document.getElementById('selectEmployee');
+            select.innerHTML = '<option value="">Pilih Karyawan</option>';
+            
+            employees.forEach(employee => {
+                const option = document.createElement('option');
+                option.value = employee.id;
+                option.textContent = `${employee.name} - ${employee.division}`;
+                option.setAttribute('data-name', employee.name.toLowerCase());
+                option.setAttribute('data-division', employee.division.toLowerCase());
+                select.appendChild(option);
+            });
+        }
+        
+        // Fungsi untuk memfilter karyawan berdasarkan pencarian
+        function filterEmployees() {
+            const searchTerm = document.getElementById('searchEmployee').value.toLowerCase();
+            const options = document.getElementById('selectEmployee').options;
+            
+            for (let i = 0; i < options.length; i++) {
+                const option = options[i];
+                if (option.value === "") {
+                    continue;
+                }
+                
+                const name = option.getAttribute('data-name');
+                const division = option.getAttribute('data-division');
+                
+                if (name.includes(searchTerm) || division.includes(searchTerm)) {
+                    option.style.display = '';
+                } else {
+                    option.style.display = 'none';
+                }
+            }
+        }
+        
+        // Fungsi untuk mencatat absensi
+        function recordAttendance() {
+            const employeeId = parseInt(document.getElementById('selectEmployee').value);
+            const type = document.getElementById('attendanceType').value;
+            
+            if (!employeeId) {
+                document.getElementById('attendanceError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('attendanceError').style.display = 'none';
+                }, 3000);
+                return;
+            }
+            
+            const employee = employees.find(emp => emp.id === employeeId);
+            if (!employee) {
+                alert('Karyawan tidak ditemukan!');
+                return;
+            }
+            
+            const now = new Date();
+            const date = now.toLocaleDateString('id-ID');
+            const time = now.toLocaleTimeString('id-ID');
+            
+            // Jika data absensi untuk tanggal ini belum ada, inisialisasi
+            if (!attendance[date]) {
+                attendance[date] = [];
+            }
+            
+            // Cek apakah karyawan sudah absen masuk hari ini
+            const existingIndex = attendance[date].findIndex(record => record.employeeId === employeeId);
+            
+            if (type === 'Masuk') {
+                if (existingIndex !== -1) {
+                    alert('Karyawan ini sudah absen masuk hari ini.');
+                    return;
+                }
+                
+                // Tambahkan record absensi masuk
+                attendance[date].push({
+                    employeeId: employeeId,
+                    name: employee.name,
+                    division: employee.division,
+                    checkIn: time,
+                    checkOut: '',
+                    status: 'Hadir'
+                });
+            } else if (type === 'Pulang') {
+                if (existingIndex === -1) {
+                    alert('Karyawan ini belum absen masuk hari ini.');
+                    return;
+                }
+                
+                // Update record dengan waktu pulang
+                attendance[date][existingIndex].checkOut = time;
+            } else {
+                // Untuk izin/sakit
+                if (existingIndex !== -1) {
+                    alert('Karyawan ini sudah memiliki record absen hari ini.');
+                    return;
+                }
+                
+                attendance[date].push({
+                    employeeId: employeeId,
+                    name: employee.name,
+                    division: employee.division,
+                    checkIn: '',
+                    checkOut: '',
+                    status: type
+                });
+            }
+            
+            // Simpan ke localStorage
+            saveData();
+            
+            // Kirim notifikasi WhatsApp
+            sendAttendanceNotification(employee, type, time);
+            
+            // Tampilkan pesan sukses
+            document.getElementById('attendanceSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('attendanceSuccess').style.display = 'none';
+            }, 3000);
+            
+            // Perbarui statistik
+            updateStats();
+        }
+        
+        // Fungsi untuk mengirim notifikasi absensi via WhatsApp
+        function sendAttendanceNotification(employee, type, time) {
+            let message = '';
+            
+            if (type === 'Masuk') {
+                message = `Halo ${employee.name}! Absensi MASUK Anda pada ${time} telah tercatat. Terima kasih!`;
+            } else if (type === 'Pulang') {
+                message = `Halo ${employee.name}! Absensi PULANG Anda pada ${time} telah tercatat. Hati-hati di jalan!`;
+            } else {
+                message = `Halo ${employee.name}! Absensi ${type.toUpperCase()} Anda telah tercatat. Semoga lekas pulih!`;
+            }
+            
+            const whatsappUrl = `https://wa.me/${employee.phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Fungsi untuk memperbarui statistik
+        function updateStats() {
+            const today = new Date().toLocaleDateString('id-ID');
+            const todayAttendance = attendance[today] || [];
+            
+            document.getElementById('totalEmployees').textContent = employees.length;
+            document.getElementById('presentToday').textContent = todayAttendance.filter(record => record.status === 'Hadir').length;
+            document.getElementById('absentToday').textContent = todayAttendance.filter(record => record.status !== 'Hadir').length;
+        }
+        
+        // Fungsi untuk memuat laporan berdasarkan rentang tanggal
+        function loadReport() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            const divisionFilter = document.getElementById('reportDivision').value;
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                alert('Pilih rentang tanggal yang valid!');
+                return;
+            }
+            
+            const reportBody = document.getElementById('reportBody');
+            reportBody.innerHTML = '';
+            
+            // Iterasi melalui setiap tanggal dalam rentang
+            const currentDate = new Date(startDate);
+            let hasData = false;
+            
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('id-ID');
+                const dateAttendance = attendance[dateStr] || [];
+                
+                // Filter berdasarkan divisi jika dipilih
+                const filteredAttendance = divisionFilter 
+                    ? dateAttendance.filter(record => record.division === divisionFilter)
+                    : dateAttendance;
+                
+                if (filteredAttendance.length > 0) {
+                    hasData = true;
+                    
+                    // Tambahkan baris untuk setiap catatan absensi
+                    filteredAttendance.forEach(record => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${dateStr}</td>
+                            <td>${record.name}</td>
+                            <td>${record.division}</td>
+                            <td>${record.checkIn || '-'}</td>
+                            <td>${record.checkOut || '-'}</td>
+                            <td>${record.status}</td>
+                        `;
+                        reportBody.appendChild(row);
+                    });
+                }
+                
+                // Tambahkan 1 hari ke tanggal berikutnya
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            if (!hasData) {
+                document.getElementById('reportError').style.display = 'block';
+            } else {
+                document.getElementById('reportError').style.display = 'none';
+            }
+        }
+        
+        // Fungsi untuk mengekspor laporan ke WhatsApp
+        function exportToWhatsApp() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            const divisionFilter = document.getElementById('reportDivision').value;
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                alert('Pilih rentang tanggal yang valid!');
+                return;
+            }
+            
+            let report = `LAPORAN ABSENSI ${startDate.toLocaleDateString('id-ID')} - ${endDate.toLocaleDateString('id-ID')}\n\n`;
+            
+            if (divisionFilter) {
+                report += `Divisi: ${divisionFilter}\n\n`;
+            }
+            
+            // Iterasi melalui setiap tanggal dalam rentang
+            const currentDate = new Date(startDate);
+            let hasData = false;
+            
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('id-ID');
+                const dateAttendance = attendance[dateStr] || [];
+                
+                // Filter berdasarkan divisi jika dipilih
+                const filteredAttendance = divisionFilter 
+                    ? dateAttendance.filter(record => record.division === divisionFilter)
+                    : dateAttendance;
+                
+                if (filteredAttendance.length > 0) {
+                    hasData = true;
+                    report += `Tanggal: ${dateStr}\n`;
+                    
+                    filteredAttendance.forEach(record => {
+                        report += `Nama: ${record.name}\n`;
+                        report += `Divisi: ${record.division}\n`;
+                        report += `Masuk: ${record.checkIn || '-'}\n`;
+                        report += `Pulang: ${record.checkOut || '-'}\n`;
+                        report += `Status: ${record.status}\n`;
+                        report += `----------------------------\n`;
+                    });
+                    
+                    report += `\n`;
+                }
+                
+                // Tambahkan 1 hari ke tanggal berikutnya
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            if (!hasData) {
+                alert('Tidak ada data absensi untuk rentang tanggal ini!');
+                return;
+            }
+            
+            // Ganti dengan nomor admin yang sesuai
+            const phoneNumber = "6281234567890";
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(report)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Fungsi untuk menghitung penggajian berdasarkan rentang tanggal
+        function calculateSalary() {
+            const startDate = new Date(document.getElementById('salaryStartDate').value);
+            const endDate = new Date(document.getElementById('salaryEndDate').value);
+            const divisionFilter = document.getElementById('salaryDivision').value;
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                alert('Pilih rentang tanggal yang valid!');
+                return;
+            }
+            
+            // Hitung jumlah hari kerja per karyawan
+            const workDays = {};
+            const salaryByDivision = {};
+            
+            // Inisialisasi data per divisi
+            Object.keys(divisionRates).forEach(division => {
+                salaryByDivision[division] = {
+                    employeeCount: 0,
+                    totalDays: 0,
+                    totalSalary: 0
+                };
+            });
+            
+            // Iterasi melalui setiap tanggal dalam periode
+            const currentDate = new Date(startDate);
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('id-ID');
+                const dateAttendance = attendance[dateStr] || [];
+                
+                // Hitung kehadiran per karyawan pada tanggal ini
+                dateAttendance.forEach(record => {
+                    if (record.status === 'Hadir') {
+                        if (!workDays[record.employeeId]) {
+                            workDays[record.employeeId] = 0;
+                        }
+                        workDays[record.employeeId]++;
+                    }
+                });
+                
+                // Tambahkan 1 hari ke tanggal berikutnya
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            // Hitung gaji per karyawan dan per divisi
+            const salaryDetails = [];
+            
+            employees.forEach(employee => {
+                if (divisionFilter && employee.division !== divisionFilter) {
+                    return; // Skip jika tidak sesuai filter divisi
+                }
+                
+                const days = workDays[employee.employeeId] || 0;
+                const dailySalary = employee.dailySalary || divisionRates[employee.division] || 0;
+                const totalSalary = days * dailySalary;
+                
+                salaryDetails.push({
+                    name: employee.name,
+                    division: employee.division,
+                    days: days,
+                    dailySalary: dailySalary,
+                    totalSalary: totalSalary
+                });
+                
+                // Update statistik per divisi
+                if (salaryByDivision[employee.division]) {
+                    salaryByDivision[employee.division].employeeCount++;
+                    salaryByDivision[employee.division].totalDays += days;
+                    salaryByDivision[employee.division].totalSalary += totalSalary;
+                }
+            });
+            
+            // Tampilkan rekap per divisi
+            const salaryBody = document.getElementById('salaryBody');
+            salaryBody.innerHTML = '';
+            
+            Object.keys(salaryByDivision).forEach(division => {
+                if (salaryByDivision[division].employeeCount > 0 && (!divisionFilter || division === divisionFilter)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${division}</td>
+                        <td>${salaryByDivision[division].employeeCount}</td>
+                        <td>${salaryByDivision[division].totalDays}</td>
+                        <td>Rp ${salaryByDivision[division].totalSalary.toLocaleString('id-ID')}</td>
+                    `;
+                    salaryBody.appendChild(row);
+                }
+            });
+            
+            // Tampilkan detail per karyawan
+            const salaryDetailBody = document.getElementById('salaryDetailBody');
+            salaryDetailBody.innerHTML = '';
+            
+            salaryDetails.forEach(detail => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${detail.name}</td>
+                    <td>${detail.division}</td>
+                    <td>${detail.days}</td>
+                    <td>Rp ${detail.dailySalary.toLocaleString('id-ID')}</td>
+                    <td>Rp ${detail.totalSalary.toLocaleString('id-ID')}</td>
+                `;
+                salaryDetailBody.appendChild(row);
+            });
+        }
+        
+        // Fungsi untuk download laporan PDF
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            const divisionFilter = document.getElementById('reportDivision').value;
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                alert('Pilih rentang tanggal yang valid!');
+                return;
+            }
+            
+            const startDateStr = startDate.toLocaleDateString('id-ID');
+            const endDateStr = endDate.toLocaleDateString('id-ID');
+            
+            // Judul laporan
+            doc.setFontSize(18);
+            doc.text('LAPORAN ABSENSI KARYAWAN', 105, 15, { align: 'center' });
+            doc.setFontSize(14);
+            doc.text(`SPPG GUNUNG PICUNG #005 - ${startDateStr} hingga ${endDateStr}`, 105, 22, { align: 'center' });
+            
+            if (divisionFilter) {
+                doc.setFontSize(12);
+                doc.text(`Divisi: ${divisionFilter}`, 105, 29, { align: 'center' });
+            }
+            
+            // Siapkan data untuk tabel
+            const tableData = [];
+            
+            // Iterasi melalui setiap tanggal dalam rentang
+            const currentDate = new Date(startDate);
+            let hasData = false;
+            
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('id-ID');
+                const dateAttendance = attendance[dateStr] || [];
+                
+                // Filter berdasarkan divisi jika dipilih
+                const filteredAttendance = divisionFilter 
+                    ? dateAttendance.filter(record => record.division === divisionFilter)
+                    : dateAttendance;
+                
+                if (filteredAttendance.length > 0) {
+                    hasData = true;
+                    
+                    // Tambahkan baris untuk setiap catatan absensi
+                    filteredAttendance.forEach(record => {
+                        tableData.push([
+                            dateStr,
+                            record.name,
+                            record.division,
+                            record.checkIn || '-',
+                            record.checkOut || '-',
+                            record.status
+                        ]);
+                    });
+                }
+                
+                // Tambahkan 1 hari ke tanggal berikutnya
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            if (!hasData) {
+                doc.setFontSize(12);
+                doc.text('Tidak ada data absensi untuk rentang tanggal ini', 105, 40, { align: 'center' });
+            } else {
+                // Buat tabel
+                doc.autoTable({
+                    head: [['Tanggal', 'Nama', 'Divisi', 'Masuk', 'Pulang', 'Status']],
+                    body: tableData,
+                    startY: 35,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [52, 152, 219]
+                    }
+                });
+            }
+            
+            // Simpan PDF
+            const fileName = divisionFilter 
+                ? `laporan-absensi-${divisionFilter}-${startDateStr.replace(/\//g, '-')}-to-${endDateStr.replace(/\//g, '-')}.pdf`
+                : `laporan-absensi-${startDateStr.replace(/\//g, '-')}-to-${endDateStr.replace(/\//g, '-')}.pdf`;
+                
+            doc.save(fileName);
+        }
+        
+        // Fungsi untuk download laporan gaji PDF
+        function downloadSalaryPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const startDate = new Date(document.getElementById('salaryStartDate').value);
+            const endDate = new Date(document.getElementById('salaryEndDate').value);
+            const divisionFilter = document.getElementById('salaryDivision').value;
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                alert('Pilih rentang tanggal yang valid sebelum mendownload!');
+                return;
+            }
+            
+            const startDateStr = startDate.toLocaleDateString('id-ID');
+            const endDateStr = endDate.toLocaleDateString('id-ID');
+            
+            // Judul laporan
+            doc.setFontSize(18);
+            doc.text('LAPORAN PENGGAJIAN KARYAWAN', 105, 15, { align: 'center' });
+            doc.setFontSize(14);
+            doc.text(`SPPG GUNUNG PICUNG #005 - ${startDateStr} hingga ${endDateStr}`, 105, 22, { align: 'center' });
+            
+            if (divisionFilter) {
+                doc.setFontSize(12);
+                doc.text(`Divisi: ${divisionFilter}`, 105, 29, { align: 'center' });
+            }
+            
+            // Hitung ulang data gaji
+            const workDays = {};
+            const currentDate = new Date(startDate);
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('id-ID');
+                const dateAttendance = attendance[dateStr] || [];
+                
+                dateAttendance.forEach(record => {
+                    if (record.status === 'Hadir') {
+                        if (!workDays[record.employeeId]) {
+                            workDays[record.employeeId] = 0;
+                        }
+                        workDays[record.employeeId]++;
+                    }
+                });
+                
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            // Siapkan data untuk tabel
+            const tableData = [];
+            let totalOverallSalary = 0;
+            
+            employees.forEach(employee => {
+                if (divisionFilter && employee.division !== divisionFilter) {
+                    return;
+                }
+                
+                const days = workDays[employee.employeeId] || 0;
+                const dailySalary = employee.dailySalary || divisionRates[employee.division] || 0;
+                const totalSalary = days * dailySalary;
+                totalOverallSalary += totalSalary;
+                
+                tableData.push([
+                    employee.name,
+                    employee.division,
+                    days.toString(),
+                    `Rp ${dailySalary.toLocaleString('id-ID')}`,
+                    `Rp ${totalSalary.toLocaleString('id-ID')}`
+                ]);
+            });
+            
+            if (tableData.length === 0) {
+                doc.setFontSize(12);
+                doc.text('Tidak ada data gaji untuk periode dan divisi yang dipilih', 105, 40, { align: 'center' });
+            } else {
+                // Buat tabel
+                doc.autoTable({
+                    head: [['Nama', 'Divisi', 'Hari Kerja', 'Gaji Harian', 'Total Gaji']],
+                    body: tableData,
+                    startY: 35,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [52, 152, 219]
+                    },
+                    foot: [
+                        ['', '', '', 'Total', `Rp ${totalOverallSalary.toLocaleString('id-ID')}`]
+                    ],
+                    footStyles: {
+                        fillColor: [231, 76, 60]
+                    }
+                });
+            }
+            
+            // Simpan PDF
+            const fileName = divisionFilter 
+                ? `laporan-gaji-${divisionFilter}-${startDateStr.replace(/\//g, '-')}-to-${endDateStr.replace(/\//g, '-')}.pdf`
+                : `laporan-gaji-${startDateStr.replace(/\//g, '-')}-to-${endDateStr.replace(/\//g, '-')}.pdf`;
+                
+            doc.save(fileName);
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal default (awal bulan hingga hari ini)
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            
+            document.getElementById('startDate').value = firstDay.toISOString().substr(0, 10);
+            document.getElementById('endDate').value = today.toISOString().substr(0, 10);
+            
+            document.getElementById('salaryStartDate').value = firstDay.toISOString().substr(0, 10);
+            document.getElementById('salaryEndDate').value = today.toISOString().substr(0, 10);
+            
+            console.log('System initialized. Please login.');
+        });
+    </script>
+</body>
+</html>
